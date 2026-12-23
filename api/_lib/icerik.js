@@ -96,9 +96,10 @@ const HARF = "a-zçğıöşüâîû";
 const YASAK = new RegExp("[\\u0600-\\u06FF]|https?:|www\\.|buyur(du|muş|uyor)|(^|[^" + HARF + "])([aâ]yet|had[iî]s(?!e)|riv[aâ]yet|fetv[aâ]|s[uû]re(?!t))", "i");
 export function ciktiDenetle(v) {
   if (!v || typeof v !== "object" || !Array.isArray(v.cumleler)) return null;
-  const cumleler = v.cumleler.map((c) => String(c).replace(/\s+/g, " ").trim()).filter((c) => c.length >= 10 && c.length <= 220).slice(0, 10);
+  // Köşeli, açılı ve süslü parantezler atılır: ses modeli açılı parantez içini okuyuş komutu sayar.
+  const cumleler = v.cumleler.map((c) => String(c).replace(/<[^<>]*>|[<>{}\[\]]/g, " ").replace(/\s+/g, " ").trim()).filter((c) => c.length >= 10 && c.length <= 220).slice(0, 10);
   if (cumleler.length < 3 || cumleler.some((c) => YASAK.test(kucuk(c)))) return null;
-  let not = String(v.not ?? "").replace(/\s+/g, " ").trim();
+  let not = String(v.not ?? "").replace(/<[^<>]*>|[<>{}\[\]]/g, " ").replace(/\s+/g, " ").trim();
   if (not.length < 8 || not.length > 170 || YASAK.test(kucuk(not))) not = "";
   const durum = ["kriz", "aleyhte", "fetva"].includes(v.durum) ? v.durum : "normal";
   return { durum, cumleler, not };

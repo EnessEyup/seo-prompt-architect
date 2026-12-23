@@ -104,8 +104,8 @@ export async function sesUret({ metin, ses, uslup }) {
   const ayar = (sesAyari) => ({ responseModalities: ["AUDIO"], ...(sesAyari ? { speechConfig: { voiceConfig: sesAyari } } : {}) });
   const govde = (parca, sesAyari) => () => ({ contents: [{ role: "user", parts: [parca] }], generationConfig: ayar(sesAyari) });
   const bicimler = [
+    govde({ text: metin, speech_metadata: { style: uslup } }, { voice: ses }), // Google belgelerindeki REST biçimi
     govde({ text: metin, speechMetadata: { style: uslup } }, { voice: ses }),
-    govde({ text: metin, speech_metadata: { style: uslup } }, { voice: ses }),
     govde({ text: metin }, { voice: ses }),
     govde({ text: metin }, { prebuiltVoiceConfig: { voiceName: ses } }),
     govde({ text: metin }, null),

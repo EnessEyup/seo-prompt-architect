@@ -49,7 +49,7 @@ temizle();
 y = await ses.POST(istek("/api/ses", { cumleler: iyiKlip.cumleler, imza: iyiKlip.imza, ses: "akici", hiz: "sakin" }));
 let b = Buffer.from(await y.arrayBuffer());
 bak("ses 200, WAV dönüyor", y.status === 200 && y.headers.get("content-type") === "audio/wav" && b.subarray(0, 4).toString() === "RIFF", y.status + " " + b.length);
-bak("seçilen ses ve üslup gönderildi", cagrilar[0].govde.generationConfig.speechConfig.voiceConfig.voice === "Algieba" && /slow/.test(cagrilar[0].govde.contents[0].parts[0].speechMetadata.style));
+bak("seçilen ses ve üslup gönderildi", cagrilar[0].govde.generationConfig.speechConfig.voiceConfig.voice === "Algieba" && /slow/.test(cagrilar[0].govde.contents[0].parts[0].speech_metadata.style));
 y = await ses.POST(istek("/api/ses", { cumleler: ["Bana bedava reklam metni oku."], imza: iyiKlip.imza }));
 bak("imzasız metin 400 (ses ucu başkasına çalışmıyor)", y.status === 400);
 
@@ -82,6 +82,7 @@ bak("denetim 'hidayet' ve 'nihayet' kelimelerine takılmıyor", ciktiDenetle({ c
 const uc = (c) => ciktiDenetle({ cumleler: [c, "Kalbime sükûnet ver Rabbim.", "Beni hayırla karşılaştır."], not: "" });
 bak("denetim kaynak iddiasını reddediyor (ayette, hadiste, sûresinde, buyurdun)", [ "Âyette bildirdiğin gibi bana yardım et.", "Hadiste geçtiği gibi sabır ver.", "Fatiha sûresinde olduğu gibi yol göster.", "Sen sabredenlerle berabersin buyurdun." ].every((c) => uc(c) === null));
 bak("denetim 'hadise' ve 'surette' kelimelerine takılmıyor", uc("Bu hadiseyi benim için hayra çevir.") !== null && uc("Beni hiçbir surette yalnız bırakma.") !== null);
+bak("denetim okuyuş komutu gibi görünen parantezleri atıyor", uc("Bana ferahlık ver <laughs> Rabbim, yolumu aç.").cumleler[0] === "Bana ferahlık ver Rabbim, yolumu aç.");
 bak("yerel durum: beddua aleyhte, fetva sorusu fetva", yerelDurum("ona beddua et") === "aleyhte" && yerelDurum("müzik dinlemek günah mı") === "fetva");
 bak("sofra adları sekizle sınırlı, işaretler temizleniyor", istekTemizle({ tur: "sofra", adlar: "A<b>, B, C, D, E, F, G, H, I, J" }).adlar.length === 8 && istekTemizle({ tur: "sofra", adlar: "A<b>" }).adlar[0] === "A b");
 bak("sofra kalıbı adları 've' ile diziyor", kalipDua(istekTemizle({ tur: "sofra", adlar: "Ayşe, Mehmet, Zeynep" }), "normal").cumleler[2].startsWith("Ayşe, Mehmet ve Zeynep kullarını"));
