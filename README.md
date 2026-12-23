@@ -1,108 +1,84 @@
-# ⚖️ SEO Prompt Architect Pro
+# Niyaz
 
-**Türkçe hukuk makaleleri için AI prompt üretici** | AI-powered prompt generator for Turkish legal articles
+Kişiye özel, sesli dua uygulaması. Kişi ne için dua etmek istediğini seçer, adını ve niyetini yazar;
+uygulama ona özel bir Türkçe dua yazar ve sıcak bir sesle okur.
 
-![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38B2AC?style=flat-square&logo=tailwind-css)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+Dua türleri: dert ve sıkıntı, sofra duası, şükür, şifa, sınav ve iş, yolculuk, hayırlı olsun, sabah, gece, yas.
 
----
+## Nasıl çalışır
 
-## 🎯 Ne İşe Yarar?
+| Dosya | Görevi |
+| --- | --- |
+| `public/index.html` | Tek sayfalık arayüz (bağımlılık yok). |
+| `public/fonts/` | Alegreya ve Alegreya Sans yazı tipleri (SIL OFL 1.1). Sayfa tarayıcıdan başka hiçbir siteye istek atmaz. |
+| `api/dua.js` | Duayı Google Gemini ile yazar, denetler, ses için imzalar. Ulaşamazsa hazır kalıba düşer. |
+| `api/ses.js` | İmzalı dua cümlelerini Gemini TTS ile seslendirir (WAV). |
+| `api/sabit.js` | Her duada aynı olan açılış ve kapanışın sesi; CDN önbelleğine alınır. |
+| `api/durum.js` | Kurulum denetimi: anahtar tanımlı mı, hangi modeller kullanılıyor. Önizlemede `/api/durum?dene=1` Google'a küçük bir yazı ve ses isteği atıp sonucu gösterir. |
+| `api/_lib/icerik.js` | Dua türleri, yapay zekâ talimatı, çıktı denetimi, hazır kalıplar. |
+| `api/_lib/gemini.js` | Google API çağrıları. |
+| `api/_lib/guvenlik.js` | İstek sınırı, metin imzası, ses seçenekleri. |
 
-SEO Prompt Architect Pro, **tek bir makale başlığından** 4 adet optimize edilmiş AI prompt'u otomatik olarak üretir. Bu prompt'ları ChatGPT, Claude veya Gemini'ye vererek **6000+ kelimelik**, **SEO uyumlu**, **hukuki açıdan detaylı** Türkçe makaleler oluşturabilirsiniz.
+Paket bağımlılığı ve derleme adımı yoktur; Vercel `public/` klasörünü ve `api/` altındaki işlevleri yayınlar.
 
-### Örnek Kullanım
+## Kurulum (Vercel)
 
-**Input:** `İş Kazası Tazminat Davası Nasıl Açılır?`
+1. [Google AI Studio](https://aistudio.google.com/apikey) üzerinden bir API anahtarı oluştur.
+2. Vercel'de proje → **Settings → Environment Variables** bölümüne `GEMINI_API_KEY` adıyla ekle
+   (Production ve Preview için).
+3. Projeyi yeniden yayınla (Deployments → son yayın → Redeploy).
+4. `https://<alan-adın>/api/durum` adresini aç; `"anahtar": true` görünüyorsa kurulum tamamdır.
+   Önizleme adresinde `/api/durum?dene=1` gerçek bir yazı ve ses isteği de dener; bir sorun varsa nedenini gösterir.
 
-**Output:** 4 adet hazır prompt
-- 📖 **Prompt 1 (Giriş):** İlk 2000 kelime - Tanımlar, hukuki dayanak, 18 başlıklı içindekiler
-- 🔥 **Prompt 2 (Gelişme):** Orta 2000 kelime - Prosedürler, belgeler, Yargıtay kararları, tablolar
-- 🎬 **Prompt 3 (Sonuç):** Son 2000 kelime - FAQ, güncel gelişmeler, sonuç ve öneriler
-- 🏷️ **Prompt 4 (Metadata):** WordPress SEO verileri - Rank Math uyumlu, hazır format
+Anahtar yokken site çalışır ama dualar hazır kalıptan gelir ve ses kapalıdır.
 
----
+### Ortam değişkenleri
 
-## ✨ Özellikler
+| Ad | Zorunlu | Varsayılan | Açıklama |
+| --- | --- | --- | --- |
+| `GEMINI_API_KEY` | evet | | Google AI Studio anahtarı. |
+| `GEMINI_YAZI_MODELI` | hayır | `gemini-3.8-flash` | Duayı yazan model. |
+| `GEMINI_YEDEK_YAZI_MODELI` | hayır | `gemini-3.5-flash-lite` | İlk model kotaya takılırsa denenen model. |
+| `GEMINI_SES_MODELI` | hayır | `gemini-3.8-flash-tts` | Seslendiren model. |
+| `GEMINI_YEDEK_SES_MODELI` | hayır | `gemini-3.8-flash-lite-tts` | İlk ses modeli kotaya takılırsa denenen model. |
+| `SES_SICAK`, `SES_AKICI`, `SES_OLGUN` | hayır | `Sulafat`, `Algieba`, `Gacrux` | Arayüzdeki üç sesin Google'daki adları. |
+| `SES_PARCA_SAYISI` | hayır | `2` | Kişisel dua kaç ses parçasına bölünsün (1-3). |
+| `IMZA_ANAHTARI` | hayır | anahtardan türetilir | Metin imzası için ayrı bir gizli değer. |
 
-| Özellik | Açıklama |
-|---------|----------|
-| 🎯 **Tek Input** | Sadece makale başlığı gir, gerisini biz halledelim |
-| 📝 **4'lü Prompt Sistemi** | Giriş, Gelişme, Sonuç ve Metadata için ayrı prompt'lar |
-| 🔗 **Tutarlı İçindekiler** | 18 başlıklı TOC, tüm bölümlerle senkronize |
-| ⚖️ **Hukuki Optimizasyon** | Yargıtay kararları, kanun maddeleri, prosedürler |
-| 🔍 **SEO/GEO Uyumlu** | Google ve AI arama motorları için optimize |
-| 📋 **Tek Tıkla Kopyala** | Her prompt'u anında kopyala |
-| 🖼️ **WebP Dönüştürücü** | PNG/JPG → WebP görsel optimizasyonu |
-| 🌙 **Dark Mode** | Göz yormayan karanlık tema |
-| 📱 **Responsive** | Mobil, tablet ve masaüstü uyumlu |
+Google bir modeli kaldırırsa kodu değiştirmeden model adını buradan güncelleyebilirsin.
 
----
+## Maliyet ve sınırlar
 
-## 🚀 Kurulum
+- Ücretsiz katmanın günlük istek sınırı düşüktür; birkaç denemeden sonra ses kotası dolabilir.
+  Güncel fiyat ve sınırlar: <https://ai.google.dev/gemini-api/docs/pricing>
+- Ücretsiz katmanda gönderilen metinler Google tarafından ürün geliştirmede kullanılabilir.
+  Gerçek kullanıcılara açmadan önce ücretli katmana geç.
+- Uygulamadaki istek sınırı sunucu belleğinde tutulur ve kabadır. Kesin bir tavan için
+  Vercel Firewall'da `/api/` yoluna bir istek sınırı kuralı ve Google tarafında bütçe uyarısı ekle.
 
-### Gereksinimler
+## Herkese açmadan önce
 
-- Node.js 18+
-- npm veya yarn
+- Google tarafında ücretli katmana geç ve bütçe uyarısı kur.
+- Vercel Firewall'da `/api/` için istek sınırı kuralı ekle.
+- KVKK için aydınlatma metni ve açık rıza adımı ekle: yazılanlar din ve sağlık gibi özel nitelikli
+  veri içerebilir ve yurt dışındaki bir servise (Google) gönderilir.
+- Vercel'in Hobby planı ticari kullanıma izin vermez; gelir elde edilecekse Pro plana geç.
 
-### Adımlar
+## İçerik ilkeleri
+
+- Kişiye özel bölüm yapay zekâ ile yazılır; ayet ya da hadis değildir ve öyle sunulmaz.
+  Ayet, hadis, sure adı ya da Arapça ibare içeren çıktı reddedilir ve hazır kalıp kullanılır.
+- Uygulama fetva vermez; hüküm soranı Diyanet'in Alo 190 hattına yönlendirir.
+- Kimsenin aleyhine dua yazılmaz; böyle isteklerde ferahlık ve hayır duası yazılır.
+- Kendine zarar verme belirtisi olan yazılarda önce 112 ve ALO 183 gösterilir.
+- Kişinin yazdıkları sunucuda kaydedilmez ve günlüğe yazılmaz.
+
+## Yerelde çalıştırma
+
 ```bash
-# 1. Repoyu klonla
-git clone https://github.com/USERNAME/seo-prompt-architect.git
-
-# 2. Proje dizinine gir
-cd seo-prompt-architect
-
-# 3. Bağımlılıkları yükle
-npm install
-
-# 4. Geliştirme sunucusunu başlat
-npm run dev
-
-# 5. Tarayıcıda aç
-# http://localhost:3000
+SAHTE=1 npm run dev          # anahtarsız, sahte yanıtlarla (ekranları denemek için)
+GEMINI_API_KEY=... npm run dev   # gerçek Google çağrılarıyla
+npm test                     # sunucu uçlarının denemeleri
 ```
 
-### Production Build
-```bash
-npm run build
-npm start
-```
-
----
-
-## 📖 Kullanım Kılavuzu
-
-### 1. Makale Başlığı Gir
-Ana ekrandaki input alanına konu başlığını yazın.
-*Örnek: "Anlaşmalı Boşanma Protokolü Nasıl Hazırlanır?"*
-
-### 2. Promptları Üret
-"Promptları Üret" butonuna basın veya `Cmd/Ctrl + Enter` yapın.
-
-### 3. Sırayla Kullanın
-Üretilen 4 prompt'u sırasıyla yapay zeka aracınıza (GPT-4 önerilir) yapıştırın:
-1.  **Giriş ve Outline** (Bu çıktıyı bekle)
-2.  **Gelişme Bölümü** (Devam etmesini bekle)
-3.  **Sonuç ve SSS** (Tamamlamasını bekle)
-4.  **Metadata** (SEO ayarlarını yap)
-
-### 4. Görselleri Hazırla
-Makaleniz için görseller bulduysanız, sayfanın altındaki "Görsel Optimizasyon Aracı"nı kullanarak bunları WebP formatına çevirin ve boyutlarını küçültün.
-
----
-
-## 👨‍💻 Geliştirici
-
-**Enes Eyüpoğlu**
-*   [GitHub](https://github.com/EnessEyup)
-*   [LinkedIn](https://www.linkedin.com/in/enes-ey%C3%BCpo%C4%9Flu-a0987a265)
-
----
-
-<p align="center">
-  Made with ❤️ by Enes
-</p>
+Node.js 22 ya da üstü gerekir.

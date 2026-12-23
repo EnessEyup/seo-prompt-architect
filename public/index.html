@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niyaz | Sana özel sesli dua</title>
+<meta name="description" content="Niyetini yaz, adını söyle; sana özel yazılmış duayı sıcak bir sesle dinle. Sofra duası, şifa, şükür, sınav, yolculuk ve daha fazlası.">
+<meta name="theme-color" content="#111C48">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Niyaz | Sana özel sesli dua">
+<meta property="og:description" content="Niyetini yaz, sana özel yazılmış duayı sıcak bir sesle dinle.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -40 80 80'%3E%3Crect x='-40' y='-40' width='80' height='80' rx='18' fill='%23111C48'/%3E%3Cg fill='none' stroke='%23D9B55E' stroke-width='3'%3E%3Cpath id='y' d='M0-10C5-16 5-24 0-31C-5-24-5-16 0-10Z'/%3E%3Cuse href='%23y' transform='rotate(45)'/%3E%3Cuse href='%23y' transform='rotate(90)'/%3E%3Cuse href='%23y' transform='rotate(135)'/%3E%3Cuse href='%23y' transform='rotate(180)'/%3E%3Cuse href='%23y' transform='rotate(225)'/%3E%3Cuse href='%23y' transform='rotate(270)'/%3E%3Cuse href='%23y' transform='rotate(315)'/%3E%3Ccircle r='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/alegreya-latin-500-italic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/alegreya-sans-latin-400-normal.woff2">
+<style>
+/* Yazı tipleri sitenin kendi dosyalarıdır (Alegreya ve Alegreya Sans, SIL OFL 1.1; lisans metinleri /fonts altında). */
+@font-face{font-family:"Alegreya";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/alegreya-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/alegreya-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Alegreya";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/alegreya-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/alegreya-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Alegreya";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/alegreya-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/alegreya-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Alegreya";font-style:italic;font-weight:500;font-display:swap;src:url(/fonts/alegreya-latin-ext-500-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya";font-style:italic;font-weight:500;font-display:swap;src:url(/fonts/alegreya-latin-500-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/alegreya-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/alegreya-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/alegreya-sans-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/alegreya-sans-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/alegreya-sans-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/alegreya-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  /* Tezhip dünyası: lacivert zemin, altın işleme, firuze ve mercan dokunuşlar. Tek sütun; form sola yaslı, dua anı simetrik; tek cesur öğe şemse. */
+  --lacivert:#111C48; --gece:#080E2B; --altin:#D9B55E; --altin-acik:#EEDCA6; --fildisi:#F5EFE0; --firuze:#63C9BF; --mercan:#EC7A5F;
+  --kagit:#F2E8D0; --murekkep:#2B2219; --surh:#A8402D;
+  --yazi:"Alegreya","Iowan Old Style",Georgia,serif; --arayuz:"Alegreya Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 90% at 50% 18%,#1B2B68 0%,var(--lacivert) 46%,var(--gece) 100%) fixed var(--gece);color:var(--fildisi);font:1.0625rem/1.5 var(--arayuz);-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--firuze);outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#zerefsan{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.ekran{position:relative;z-index:1;max-width:30rem;margin:0 auto;padding:0 20px 36px}
+
+/* üst şerit */
+.ust{position:relative;z-index:2;max-width:30rem;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:10px;min-height:60px}
+.marka{display:flex;align-items:center;gap:10px;font:500 1.3rem/1 var(--yazi);color:var(--altin-acik)}
+.marka svg{width:30px;height:30px;color:var(--altin)}
+.marka small{font:500 .8rem/1 var(--arayuz);color:var(--fildisi);border:1px solid rgba(238,220,166,.45);border-radius:999px;padding:4px 9px}
+
+/* niyet ekranı */
+.niyet h1{font:italic 500 clamp(2.5rem,11vw,3.4rem)/1.02 var(--yazi);letter-spacing:-.01em;margin:18px 0 14px;color:var(--fildisi)}
+.giris{margin:0 0 26px;max-width:26rem;color:rgba(245,239,224,.82)}
+.form{display:grid;gap:20px;padding-top:24px;border-top:1px solid rgba(217,181,94,.75);position:relative}
+.form::before{content:"";position:absolute;left:0;right:0;top:4px;border-top:1px solid rgba(217,181,94,.3)}
+.alan{display:grid;gap:8px;border:0;padding:0;margin:0;min-width:0}
+.alan>label,.alan>legend{font:500 1rem/1.3 var(--arayuz);color:var(--altin-acik);padding:0}
+.alan>legend{margin-bottom:8px}
+.alan small{font-weight:400;color:rgba(245,239,224,.6)}
+.form input[type=text],.form textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(238,220,166,.38);border-radius:10px;color:var(--fildisi);font:1.0625rem/1.45 var(--arayuz);padding:12px 14px}
+.form textarea{resize:vertical;min-height:5.4rem}
+.form ::placeholder{color:rgba(245,239,224,.45)}
+.cipler{display:flex;flex-wrap:wrap;gap:8px}
+.cip{position:relative}
+.cip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.cip span{display:block;padding:7px 14px;border:1px solid rgba(238,220,166,.38);border-radius:999px;font:500 .98rem/1.3 var(--arayuz);color:rgba(245,239,224,.86)}
+.cip input:checked+span{background:rgba(217,181,94,.17);border-color:var(--altin);color:var(--altin-acik)}
+.cip input:focus-visible+span{outline:2px solid var(--firuze);outline-offset:3px}
+.secenek{border-top:1px solid rgba(238,220,166,.25);border-bottom:1px solid rgba(238,220,166,.25)}
+.secenek summary{cursor:pointer;padding:12px 0;font:500 1rem/1.3 var(--arayuz);color:var(--altin-acik)}
+.secenek summary small{font-weight:400;color:rgba(245,239,224,.6)}
+.secenek-ic{display:grid;gap:18px;padding:6px 0 18px}
+.hata{margin:0;color:var(--mercan);font-weight:500}
+.hata:empty{display:none}
+.dugmeler{display:grid;gap:10px}
+.dugme{border:1px solid rgba(238,220,166,.5);background:transparent;border-radius:12px;padding:13px 20px;font:700 1.08rem/1.2 var(--arayuz);color:var(--altin-acik)}
+.dugme.ana{background:var(--altin);border-color:var(--altin);color:#1B1538}
+.ses-notu{margin:0;font-size:.95rem;color:rgba(245,239,224,.7)}
+.kucuk{margin:22px 0 0;font-size:.9rem;line-height:1.5;color:rgba(245,239,224,.62)}
+
+/* dua anı */
+.sahne{display:grid;justify-items:center;align-content:start;gap:10px;text-align:center;padding-top:clamp(4px,5vh,48px)}
+.semse{width:min(48vw,196px);height:auto;overflow:visible;transition:transform 1.2s ease,filter 1.2s ease}
+.semse .tiglar{transform-origin:0 0;animation:don 140s linear infinite}
+.semse .tiglar line{stroke:var(--altin);stroke-width:.8;stroke-linecap:round;opacity:.55}
+.semse .halka{fill:none;stroke:var(--altin);stroke-width:1}
+.semse .halka.ince{stroke-width:.5;opacity:.6}
+.semse .yaprak{fill:var(--altin);fill-opacity:0;stroke:var(--altin);stroke-width:1;transition:fill-opacity 1.1s ease}
+.semse.ciziliyor .yaprak{stroke-dasharray:1;stroke-dashoffset:1;animation:ciz 1.1s ease forwards;animation-delay:calc(var(--i)*70ms)}
+.semse .yaprak.dolu{fill-opacity:.86}
+.semse .yildiz{fill:none;stroke:var(--firuze);stroke-width:1.1}
+.semse .gobek{fill:var(--mercan)}
+.semse.bekliyor .gobek{animation:nabiz 2.2s ease-in-out infinite}
+.semse.acildi{transform:scale(1.08);filter:drop-shadow(0 0 22px rgba(217,181,94,.8))}
+@keyframes don{to{transform:rotate(360deg)}}
+@keyframes ciz{to{stroke-dashoffset:0}}
+@keyframes nabiz{50%{opacity:.25}}
+@keyframes belir{from{opacity:0;transform:translateY(6px)}}
+.kime{margin:2px 0 0;font:500 1.05rem/1.3 var(--arayuz);color:var(--altin)}
+.metin{width:100%;min-height:9.5rem;display:grid;place-items:center;transition:opacity .26s ease;padding:14px 4px;border-top:1px solid rgba(217,181,94,.55);border-bottom:1px solid rgba(217,181,94,.55);margin-top:6px}
+.metin.soluk{opacity:0}
+.bolum{max-width:25rem;animation:belir .8s ease both}
+.bolum p{margin:0;font:italic 500 1.42rem/1.42 var(--yazi);text-wrap:balance}
+.bolum.amin p{font-size:2.7rem;line-height:1.1}
+.bolum .ad{color:var(--altin)}
+.ara{margin:0;font:italic 400 1.08rem/1.4 var(--yazi);color:rgba(245,239,224,.8)}
+.kumanda{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
+.hap{border:1px solid rgba(238,220,166,.5);background:transparent;border-radius:999px;padding:9px 18px;font:500 1rem/1.2 var(--arayuz);color:var(--altin-acik)}
+.bilgi{margin:0;font-size:.93rem;color:rgba(245,239,224,.72);max-width:24rem}
+.amin-kap{display:grid;justify-items:center;gap:10px;margin-top:4px}
+.amin-dugme{width:128px;height:128px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 38%,#F1DFA4 0%,var(--altin) 62%,#B48E3A 100%);color:#1B1538;font:italic 500 2rem/1 var(--yazi);box-shadow:0 0 0 0 rgba(217,181,94,.55);animation:cagir 2.4s ease-out infinite}
+@keyframes cagir{to{box-shadow:0 0 0 22px rgba(217,181,94,0)}}
+.amin-kap p{margin:0;color:rgba(245,239,224,.8)}
+
+/* destek ekranı */
+.destek{padding-top:18px}
+.cerceve{border:1px solid rgba(217,181,94,.8);outline:1px solid rgba(217,181,94,.35);outline-offset:4px;padding:24px 20px;display:grid;gap:14px}
+.cerceve h2{margin:0;font:500 1.7rem/1.15 var(--yazi);text-wrap:balance}
+.cerceve p{margin:0}
+.hatlar{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hatlar li{display:grid;gap:2px;padding:12px 14px;background:rgba(255,255,255,.06);border-radius:10px}
+.hatlar a{font:700 1.3rem/1.2 var(--arayuz);color:var(--altin-acik)}
+.hatlar span{color:rgba(245,239,224,.8)}
+
+/* dua sayfası */
+.sayfa{padding-top:10px;display:grid;gap:18px}
+.kagit{background:var(--kagit);color:var(--murekkep);padding:30px 24px 26px;border:1px solid #1F2F6B;outline:1px solid #B48E3A;outline-offset:-7px;box-shadow:0 18px 44px rgba(0,0,0,.4);display:grid;gap:12px;color-scheme:light}
+.kagit p,.kagit h2{margin:0}
+.k-baslik{font:500 1.75rem/1.15 var(--yazi);text-align:center;text-wrap:balance;padding-bottom:12px;border-bottom:1px solid rgba(43,34,25,.25)}
+.k-acilis{font:italic 400 1.02rem/1.55 var(--yazi);color:#5A4A3A}
+.k-dua{font:400 1.16rem/1.62 var(--yazi)}
+.k-amin{font:italic 500 1.5rem/1.2 var(--yazi);text-align:center;margin-top:4px!important}
+.k-gonul{border-left:3px solid var(--surh);padding:4px 0 4px 14px;display:grid;gap:2px;margin-top:6px!important}
+.k-gonul strong{font:700 .95rem/1.3 var(--arayuz);color:var(--surh)}
+.k-gonul span{font:italic 400 1.08rem/1.5 var(--yazi)}
+.k-not{font:400 .92rem/1.5 var(--arayuz);color:#5A4A3A;border-top:1px solid rgba(43,34,25,.25);padding-top:10px;margin-top:6px!important}
+.k-destek{background:#FBF4E2;border:1px solid var(--surh);padding:12px 14px;display:grid;gap:4px;font:400 1rem/1.5 var(--arayuz)}
+.k-destek strong{color:var(--surh)}
+.k-destek a{color:#1F2F6B;font-weight:700}
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+
+<canvas id="zerefsan" aria-hidden="true"></canvas>
+
+<header class="ust">
+  <span class="marka">
+    <svg viewBox="-40 -40 80 80" aria-hidden="true"><defs><path id="y" d="M0-13C5-20 5-29 0-37C-5-29-5-20 0-13Z"/></defs><g fill="none" stroke="currentColor" stroke-width="2.4"><use href="#y"/><use href="#y" transform="rotate(45)"/><use href="#y" transform="rotate(90)"/><use href="#y" transform="rotate(135)"/><use href="#y" transform="rotate(180)"/><use href="#y" transform="rotate(225)"/><use href="#y" transform="rotate(270)"/><use href="#y" transform="rotate(315)"/><circle r="7"/></g></svg>
+    Niyaz <small>beta</small>
+  </span>
+</header>
+
+<main>
+
+<section id="niyet" class="ekran niyet">
+  <h1>Niyetini yaz,<br>duanı dinle.</h1>
+  <p class="giris">Ne için dua etmek istediğini seç, adını ve niyetini yaz. Sana özel bir dua yazılsın ve sıcak bir sesle okunsun.</p>
+  <form id="form" class="form" novalidate>
+    <fieldset class="alan">
+      <legend>Ne için?</legend>
+      <div class="cipler">
+        <label class="cip"><input type="radio" name="tur" value="dert" checked><span>Derdim var</span></label>
+        <label class="cip"><input type="radio" name="tur" value="sofra"><span>Sofra duası</span></label>
+        <label class="cip"><input type="radio" name="tur" value="sukur"><span>Şükür</span></label>
+        <label class="cip"><input type="radio" name="tur" value="sifa"><span>Şifa</span></label>
+        <label class="cip"><input type="radio" name="tur" value="sinav"><span>Sınav ve iş</span></label>
+        <label class="cip"><input type="radio" name="tur" value="yol"><span>Yolculuk</span></label>
+        <label class="cip"><input type="radio" name="tur" value="hayirli"><span>Hayırlı olsun</span></label>
+        <label class="cip"><input type="radio" name="tur" value="sabah"><span>Sabah</span></label>
+        <label class="cip"><input type="radio" name="tur" value="gece"><span>Gece</span></label>
+        <label class="cip"><input type="radio" name="tur" value="yas"><span>Yas</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="alan" id="kim-alan">
+      <legend>Kimin için?</legend>
+      <div class="cipler">
+        <label class="cip"><input type="radio" name="kim" value="kendim" checked><span>Kendim için</span></label>
+        <label class="cip"><input type="radio" name="kim" value="yakin"><span>Bir yakınım için</span></label>
+      </div>
+    </fieldset>
+    <div class="alan">
+      <label for="ad" id="ad-etiket">Adın</label>
+      <input type="text" id="ad" maxlength="120" autocomplete="off" placeholder="Örn. Ayşe">
+    </div>
+    <div class="alan">
+      <label for="metin" id="metin-etiket">Derdin</label>
+      <textarea id="metin" maxlength="600" rows="3" placeholder="İçinden geldiği gibi yaz. Birkaç cümle yeter."></textarea>
+    </div>
+    <details class="secenek">
+      <summary>Ses, okuyuş ve ortam <small>(istersen değiştir)</small></summary>
+      <div class="secenek-ic">
+        <fieldset class="alan">
+          <legend>Ses</legend>
+          <div class="cipler">
+            <label class="cip"><input type="radio" name="ses" value="sicak" checked><span>Sıcak</span></label>
+            <label class="cip"><input type="radio" name="ses" value="akici"><span>Akıcı</span></label>
+            <label class="cip"><input type="radio" name="ses" value="olgun"><span>Olgun</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="alan">
+          <legend>Okuyuş</legend>
+          <div class="cipler">
+            <label class="cip"><input type="radio" name="hiz" value="sakin" checked><span>Sakin</span></label>
+            <label class="cip"><input type="radio" name="hiz" value="dogal"><span>Doğal</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="alan">
+          <legend>Uzunluk</legend>
+          <div class="cipler">
+            <label class="cip"><input type="radio" name="uzunluk" value="kisa" checked><span>Kısa</span></label>
+            <label class="cip"><input type="radio" name="uzunluk" value="uzun"><span>Uzun</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="alan">
+          <legend>Ortam sesi</legend>
+          <div class="cipler">
+            <label class="cip"><input type="radio" name="ortam" value="yagmur" checked><span>Yağmur</span></label>
+            <label class="cip"><input type="radio" name="ortam" value="su"><span>Su</span></label>
+            <label class="cip"><input type="radio" name="ortam" value="sade"><span>Sade</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </details>
+    <p id="hata" class="hata" role="alert"></p>
+    <div class="dugmeler">
+      <button type="button" id="dinle" class="dugme ana">Duayı dinle</button>
+      <button type="button" id="oku" class="dugme">Sessiz oku</button>
+    </div>
+    <p class="ses-notu">Dua sesli okunur, metni de ekranda akar.</p>
+  </form>
+  <p class="kucuk">Duanın sana özel bölümü yapay zekâ ile, senin yazdıklarına göre yazılır; ayet ya da hadis değildir. Yazdıkların duayı yazmak ve seslendirmek için Google’ın yapay zekâ servisine gönderilir, bu site onları kaydetmez. Bu site fetva vermez.</p>
+</section>
+
+<section id="sahne" class="ekran sahne" hidden aria-label="Dua anı">
+  <svg id="semse" class="semse" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+  <p id="kime" class="kime" tabindex="-1"></p>
+  <div id="metin-alani" class="metin"></div>
+  <p id="ara" class="ara" hidden></p>
+  <div id="kumanda" class="kumanda">
+    <button type="button" id="atla" class="hap" hidden></button>
+    <button type="button" id="duraklat" class="hap">Duraklat</button>
+    <button type="button" id="bitir" class="hap">Bitir</button>
+  </div>
+  <div id="amin-kap" class="amin-kap" hidden>
+    <button type="button" id="amin" class="amin-dugme">Âmin</button>
+    <p>Sen de âmin de.</p>
+  </div>
+  <p id="bilgi" class="bilgi" role="status"></p>
+</section>
+
+<section id="destek" class="ekran destek" hidden>
+  <div class="cerceve" role="group" aria-labelledby="destek-baslik">
+    <h2 id="destek-baslik" tabindex="-1">Bunu tek başına taşıma</h2>
+    <p>Yazdıkların çok ağır bir yük taşıdığını gösteriyor. Dua yanında dursun, ama bu yükü bir insanla da paylaş. Şimdi güvendiğin birine haber ver ya da aşağıdaki hatlardan birini ara.</p>
+    <ul class="hatlar">
+      <li><a href="tel:112">112 Acil Çağrı Merkezi</a><span>Kendine zarar verme tehlikesi varsa hemen ara.</span></li>
+      <li><a href="tel:183">ALO 183 Sosyal Destek Hattı</a><span>Konuşmak ve destek almak için ara.</span></li>
+    </ul>
+    <div class="dugmeler">
+      <button type="button" id="destek-devam" class="dugme ana">Duaya devam et</button>
+      <button type="button" id="destek-vazgec" class="dugme">Şimdilik vazgeç</button>
+    </div>
+  </div>
+</section>
+
+<section id="sayfa" class="ekran sayfa" hidden>
+  <article id="kagit" class="kagit" tabindex="-1"></article>
+  <div class="dugmeler">
+    <button type="button" id="bastan" class="dugme ana">Baştan dinle</button>
+    <div class="ikili">
+      <button type="button" id="paylas" class="dugme">Paylaş</button>
+      <button type="button" id="kopyala" class="dugme">Kopyala</button>
+    </div>
+    <button type="button" id="yeni" class="dugme">Yeni dua</button>
+  </div>
+  <p id="kopya-notu" class="ses-notu" role="status"></p>
+</section>
+
+</main>
+
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const kucuk = (s) => String(s || "").toLocaleLowerCase("tr");
+const dizgi = (s) => String(s || "").replace(/'/g, "’");
+const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* ---------- sabit metinler (sunucudaki api/_lib/icerik.js ile aynı) ---------- */
+const ACILIS = ["Rahmân ve Rahîm olan Allah'ın adıyla.", "Hamd, âlemlerin Rabbi olan Allah'a mahsustur.", "Salât ve selâm Peygamberimiz Hazreti Muhammed'e, ailesine ve ashabına olsun."];
+const KAPANIS = ["Allah'ım! Bu duayı katında kabul eyle.", "Âmin."];
+const TURLER = {
+  dert: { k: "Derdin", y: "Onun derdi", yer: "İçinden geldiği gibi yaz. Birkaç cümle yeter.", zorunlu: true },
+  sofra: { k: "Vesile", yer: "Örn. annemin doğum günü, iftar sofrası, misafirimiz var" },
+  sukur: { k: "Neye şükrediyorsun?", y: "Neye şükrediyor?", yer: "Örn. kızım sınavı kazandı, sağlığıma kavuştum" },
+  sifa: { k: "Durumun", y: "Durumu", yer: "Örn. yarın ameliyat olacak" },
+  sinav: { k: "Önünde ne var?", y: "Önünde ne var?", yer: "Örn. yarın KPSS, pazartesi iş görüşmesi" },
+  yol: { k: "Nereye?", y: "Nereye?", yer: "Örn. yarın Ankara'ya, haftaya umreye" },
+  hayirli: { k: "Ne oldu?", y: "Ne oldu?", yer: "Örn. yeni eve taşındık, kardeşim nişanlandı, bebeğimiz oldu" },
+  sabah: { k: "Bugün ne var?", y: "Bugün ne var?", yer: "Örn. yoğun bir gün, önemli bir toplantı" },
+  gece: { k: "Günün nasıldı?", y: "Günü nasıldı?", yer: "Örn. yorucu bir gündü" },
+  yas: { k: "Kimi kaybettin?", y: "Kimi kaybetti?", yer: "Örn. babamı geçen hafta kaybettik" },
+};
+const KRIZ = /intihar|kendimi öldür|kendini öldür|ölmek isti|yaşamak istemi|canıma kıy|hayatıma son|kendime zarar|keşke ölsem|ölsem de kurtul|yaşamanın (bir )?anlamı (yok|kalmadı)|artık yaşamak/;
+
+const S = { run: null, sonRun: null, destek: null };
+
+/* ---------- zerefşan zemin ---------- */
+const Zemin = (() => {
+  const c = $("zerefsan"), x = c.getContext("2d");
+  let w = 0, h = 0, pul = [], kiv = [], son = 0, id = 0;
+  const yeni = () => ({ x: Math.random() * w, y: Math.random() * h, r: 0.5 + Math.random() * 1.7, a: 0.14 + Math.random() * 0.5, f: Math.random() * 6.28, hz: 0.2 + Math.random() * 0.7, vx: (Math.random() - 0.5) * 3, vy: -1 - Math.random() * 3, d: Math.random() * 3.14 });
+  function ciz(dt) {
+    x.clearRect(0, 0, w, h);
+    for (const p of pul) {
+      p.f += p.hz * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.y < -4) { p.y = h + 4; p.x = Math.random() * w; }
+      if (p.x < -4) p.x = w + 4; else if (p.x > w + 4) p.x = -4;
+      x.fillStyle = "rgba(222,188,104," + (p.a * (0.65 + 0.35 * Math.sin(p.f))).toFixed(3) + ")";
+      x.save(); x.translate(p.x, p.y); x.rotate(p.d); x.fillRect(-p.r, -p.r * 0.6, p.r * 2, p.r * 1.2); x.restore();
+    }
+    for (const k of kiv) {
+      k.t += dt; k.x += k.vx * dt; k.y += k.vy * dt; k.vy += 26 * dt;
+      const a = Math.max(0, 1 - k.t / k.om);
+      x.fillStyle = "rgba(240,214,142," + (a * 0.9).toFixed(3) + ")";
+      x.beginPath(); x.arc(k.x, k.y, k.r * (0.6 + 0.4 * a), 0, 6.283); x.fill();
+    }
+    kiv = kiv.filter((k) => k.t < k.om);
+  }
+  function boyut() {
+    const o = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight; c.width = w * o; c.height = h * o; x.setTransform(o, 0, 0, o, 0, 0);
+    pul = Array.from({ length: Math.round(Math.min(150, (w * h) / 5200)) }, yeni); ciz(0);
+  }
+  function dongu(t) { const dt = Math.min(0.05, (t - son) / 1000 || 0); son = t; ciz(dt); id = requestAnimationFrame(dongu); }
+  function sac(cx, cy) {
+    if (azHareket) return;
+    for (let i = 0; i < 90; i++) { const a = Math.random() * 6.283, v = 40 + Math.random() * 190; kiv.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30, r: 0.8 + Math.random() * 2, t: 0, om: 1.2 + Math.random() * 1.6 }); }
+  }
+  addEventListener("resize", boyut); boyut();
+  if (!azHareket) {
+    id = requestAnimationFrame(dongu);
+    document.addEventListener("visibilitychange", () => { cancelAnimationFrame(id); if (!document.hidden) { son = performance.now(); id = requestAnimationFrame(dongu); } });
+  }
+  return { sac };
+})();
+
+/* ---------- şemse ---------- */
+(function semseKur() {
+  const NS = "http://www.w3.org/2000/svg", svg = $("semse");
+  const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const tig = el("g", { class: "tiglar" });
+  for (let i = 0; i < 32; i++) tig.append(el("line", { x1: 0, y1: -77, x2: 0, y2: i % 2 ? -86 : -95, transform: "rotate(" + i * 11.25 + ")" }));
+  const yap = el("g", {});
+  for (let i = 0; i < 16; i++) {
+    const p = el("path", { class: "yaprak", pathLength: 1, d: "M0-33C8.5-44 8.5-57 0-68C-8.5-57-8.5-44 0-33Z", transform: "rotate(" + i * 22.5 + ")" });
+    p.style.setProperty("--i", i); yap.append(p);
+  }
+  svg.append(tig, el("circle", { r: 73, class: "halka" }), el("circle", { r: 70, class: "halka ince" }), yap,
+    el("path", { class: "yildiz", d: "M0-30L8.8-21.2 21.2-21.2 21.2-8.8 30 0 21.2 8.8 21.2 21.2 8.8 21.2 0 30-8.8 21.2-21.2 21.2-21.2 8.8-30 0-21.2-8.8-21.2-21.2-8.8-21.2Z" }),
+    el("circle", { r: 11, class: "gobek" }));
+})();
+const yapraklar = () => Array.from(document.querySelectorAll("#semse .yaprak"));
+
+/* ---------- ortam sesi (Web Audio, tıklamayla açılır) ---------- */
+let AC = null, ortam = null;
+function sesAc() {
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) { AC = null; }
+}
+function gurultu(tur) {
+  const n = AC.sampleRate * 4, b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0);
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, s = 0;
+  for (let i = 0; i < n; i++) {
+    const w = Math.random() * 2 - 1;
+    if (tur === "beyaz") d[i] = w;
+    else if (tur === "pembe") { b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852; b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898; d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11; b6 = w * 0.115926; }
+    else { s = (s + 0.02 * w) / 1.02; d[i] = s * 3.5; }
+  }
+  const kenar = Math.floor(AC.sampleRate * 0.04);
+  for (let i = 0; i < kenar; i++) { const g = i / kenar; d[i] *= g; d[n - 1 - i] *= g; }
+  return b;
+}
+function ortamBaslat(tur) {
+  ortamDurdur(0.4);
+  if (!AC || tur === "sade") return;
+  try {
+    const ana = AC.createGain(); ana.gain.value = 0; ana.connect(AC.destination);
+    const dugumler = [];
+    const kaynak = (renk) => { const k = AC.createBufferSource(); k.buffer = gurultu(renk); k.loop = true; k.start(); dugumler.push(k); return k; };
+    const suzgec = (tip, f, q) => { const z = AC.createBiquadFilter(); z.type = tip; z.frequency.value = f; if (q) z.Q.value = q; return z; };
+    const kazanc = (v) => { const g = AC.createGain(); g.gain.value = v; return g; };
+    const salin = (hz, derinlik, hedef) => { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = hz; g.gain.value = derinlik; o.connect(g); g.connect(hedef); o.start(); dugumler.push(o); };
+    let hedef = 0.08;
+    if (tur === "yagmur") {
+      const damla = kazanc(0.5); kaynak("beyaz").connect(suzgec("highpass", 800)).connect(suzgec("lowpass", 7000)).connect(damla).connect(ana);
+      salin(0.11, 0.1, damla.gain);
+      kaynak("kahve").connect(suzgec("lowpass", 260)).connect(kazanc(0.55)).connect(ana);
+    } else {
+      hedef = 0.13;
+      const z1 = suzgec("bandpass", 520, 1.1), z2 = suzgec("bandpass", 1650, 1.4), g1 = kazanc(0.9);
+      kaynak("pembe").connect(z1).connect(g1).connect(ana); salin(0.13, 180, z1.frequency); salin(0.07, 0.25, g1.gain);
+      kaynak("pembe").connect(z2).connect(kazanc(0.4)).connect(ana); salin(0.37, 480, z2.frequency);
+    }
+    ana.gain.linearRampToValueAtTime(hedef, AC.currentTime + 2.5);
+    ortam = { ana, dugumler };
+  } catch (e) { ortam = null; }
+}
+function ortamDurdur(sn) {
+  const o = ortam; ortam = null;
+  if (!o || !AC) return;
+  try {
+    o.ana.gain.cancelScheduledValues(AC.currentTime); o.ana.gain.setValueAtTime(o.ana.gain.value, AC.currentTime);
+    o.ana.gain.linearRampToValueAtTime(0, AC.currentTime + sn);
+    setTimeout(() => { for (const d of o.dugumler) { try { d.stop(); } catch (e) {} } try { o.ana.disconnect(); } catch (e) {} }, sn * 1000 + 200);
+  } catch (e) {}
+}
+
+/* ---------- dua sesi: tek bir ses öğesi; ilk tıklamada sessiz bir parçayla açılır (iOS için) ---------- */
+const sesEl = new Audio();
+sesEl.preload = "auto";
+const SESSIZ = (() => {
+  const n = 2400, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
+  const yaz = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  yaz(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); yaz(8, "WAVE"); yaz(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 24000, true); v.setUint32(28, 48000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); yaz(36, "data"); v.setUint32(40, n * 2, true);
+  return URL.createObjectURL(new Blob([b], { type: "audio/wav" }));
+})();
+function sesKilidiAc() { try { sesEl.src = SESSIZ; const p = sesEl.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+async function sesGetir(adres, secenek) {
+  try {
+    const y = await fetch(adres, secenek);
+    if (!y.ok) { let h = ""; try { h = (await y.json()).hata || ""; } catch (e) {} return { hata: h || String(y.status) }; }
+    const blob = await y.blob();
+    if (blob.size < 500) return { hata: "bos" };
+    let sure = 0;
+    try {
+      const v = new DataView(await blob.slice(0, 44).arrayBuffer()), bayt = v.getUint32(28, true);
+      if (v.getUint32(0, false) === 0x52494646 && bayt > 0) sure = (blob.size - 44) / bayt;
+    } catch (e) {}
+    return { blob, sure };
+  } catch (e) { return { hata: "ag" }; }
+}
+// Açılış ve kapanış her duada aynı: bir kez indirilir, sonra bellekten çalınır.
+const sabitBellek = new Map();
+function sabitSes(ad, ses, hiz) {
+  const adres = "/api/sabit?ad=" + ad + "&ses=" + ses + "&hiz=" + hiz;
+  if (!sabitBellek.has(adres)) {
+    const p = sesGetir(adres);
+    sabitBellek.set(adres, p);
+    p.then((s) => { if (s.hata) sabitBellek.delete(adres); });
+  }
+  return sabitBellek.get(adres);
+}
+
+/* ---------- ekranlar ---------- */
+function ekran(ad) {
+  for (const id of ["niyet", "sahne", "destek", "sayfa"]) $(id).hidden = id !== ad;
+  window.scrollTo(0, 0);
+}
+function hata(m) { $("hata").textContent = m; }
+function bilgi(m) { $("bilgi").textContent = m; }
+function araGoster(m) { $("ara").textContent = m; $("ara").hidden = false; $("semse").classList.add("bekliyor"); }
+function araGizle() { $("ara").hidden = true; $("semse").classList.remove("bekliyor"); }
+function atlaGoster(yazi, is) { const a = $("atla"); a.textContent = yazi; a.hidden = false; a.onclick = () => { a.hidden = true; is(); }; }
+function atlaGizle() { $("atla").hidden = true; }
+function duraklatYaz() { $("duraklat").textContent = S.run && S.run.durakli ? "Sürdür" : "Duraklat"; }
+
+function destekAc(devam, vazgec) { S.destek = { devam, vazgec }; ekran("destek"); $("destek-baslik").focus(); }
+$("destek-devam").onclick = () => { const d = S.destek; S.destek = null; if (d) { sesAc(); d.devam(); } };
+$("destek-vazgec").onclick = () => { const d = S.destek; S.destek = null; akisBitir(); ekran("niyet"); if (d && d.vazgec) d.vazgec(); };
+
+/* ---------- form ---------- */
+const secili = (ad) => { const e = document.querySelector('input[name="' + ad + '"]:checked'); return e ? e.value : ""; };
+const duz = (s, n) => String(s || "").replace(/[<>{}\[\]"“”]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+function formOku() {
+  const tur = secili("tur") || "dert", sofra = tur === "sofra";
+  const adlar = $("ad").value.split(/[,;\n]| ve /).map((a) => duz(a, 30)).filter(Boolean).slice(0, sofra ? 8 : 1);
+  return { tur, kim: sofra ? "sofra" : secili("kim") || "kendim", adlar, metin: duz($("metin").value, 600), ses: secili("ses") || "sicak", hiz: secili("hiz") || "sakin", uzunluk: secili("uzunluk") || "kisa", ortam: secili("ortam") || "sade" };
+}
+function formDuzenle() {
+  const tur = secili("tur") || "dert", t = TURLER[tur], sofra = tur === "sofra", y = !sofra && secili("kim") === "yakin";
+  $("kim-alan").hidden = sofra;
+  $("ad-etiket").textContent = sofra ? "Sofradakilerin adları" : y ? "Onun adı" : "Adın";
+  $("ad").placeholder = sofra ? "Örn. Ayşe, Mehmet, Zeynep" : y ? "Örn. Mehmet" : "Örn. Ayşe";
+  const etiket = $("metin-etiket");
+  etiket.textContent = (y && t.y) || t.k;
+  if (!t.zorunlu) { const s = document.createElement("small"); s.textContent = " (istersen)"; etiket.append(s); }
+  $("metin").placeholder = t.yer;
+}
+for (const e of document.querySelectorAll('input[name="tur"],input[name="kim"]')) e.addEventListener("change", () => { formDuzenle(); hata(""); });
+$("form").addEventListener("submit", (e) => e.preventDefault());
+// Forma ilk dokunuşta açılış sesi önden indirilir; böylece düğmeye basınca ses beklemeden başlar.
+let onYukleme = 0;
+$("form").addEventListener("input", () => {
+  clearTimeout(onYukleme);
+  onYukleme = setTimeout(() => { const f = formOku(); sabitSes("acilis", f.ses, f.hiz); }, 1200);
+});
+$("dinle").onclick = () => basla(true);
+$("oku").onclick = () => basla(false);
+
+function basla(sesli) {
+  const form = formOku();
+  if (TURLER[form.tur].zorunlu && !form.metin) { hata("Önce derdini birkaç kelimeyle yaz."); $("metin").focus(); return; }
+  hata("");
+  clearTimeout(onYukleme);
+  sesAc();
+  if (sesli) sesKilidiAc();
+  if (KRIZ.test(kucuk(form.metin))) { destekAc(() => yeniAkis(form, sesli, true)); return; }
+  yeniAkis(form, sesli, false);
+}
+
+/* ---------- metin ve bölümler ---------- */
+function baslikYaz(f) { return f.tur === "sofra" ? "Sofra duası" : f.adlar[0] ? f.adlar[0] + " için" : f.kim === "kendim" ? "Senin için" : "Sevdiğin için"; }
+function adliPar(metin, adlar) {
+  metin = dizgi(metin);
+  const p = document.createElement("p"), dusuk = kucuk(metin);
+  const yerler = [];
+  if (dusuk.length === metin.length) {
+    for (const ad of adlar) {
+      const aranan = kucuk(ad);
+      if (aranan.length !== ad.length || aranan.length < 2) continue;
+      for (let j = dusuk.indexOf(aranan); j >= 0; j = dusuk.indexOf(aranan, j + aranan.length)) yerler.push([j, j + ad.length]);
+    }
+  }
+  yerler.sort((a, b) => a[0] - b[0]);
+  let i = 0;
+  for (const [a, b] of yerler) {
+    if (a < i) continue;
+    p.append(metin.slice(i, a));
+    const s = document.createElement("span"); s.className = "ad"; s.textContent = metin.slice(a, b); p.append(s);
+    i = b;
+  }
+  p.append(metin.slice(i));
+  return p;
+}
+function bolumGoster(run, klip, cumle) {
+  if (run.gosterilen === cumle) return;
+  run.gosterilen = cumle; run.sayac++;
+  const kap = document.createElement("div");
+  kap.className = "bolum" + (cumle === "Âmin." ? " amin" : "");
+  kap.append(adliPar(cumle, klip.tur === "kisisel" ? run.form.adlar : []));
+  const m = $("metin-alani");
+  clearTimeout(m._z);
+  if (!m.firstChild || azHareket) m.replaceChildren(kap);
+  else { m.classList.add("soluk"); m._z = setTimeout(() => { m.replaceChildren(kap); m.classList.remove("soluk"); }, 260); }
+  const toplam = run.tamam ? run.klipler.reduce((n, k) => n + k.cumleler.length, 0) : ACILIS.length + (run.form.uzunluk === "uzun" ? 7 : 5) + KAPANIS.length;
+  const dolu = Math.round((Math.min(run.sayac, toplam) / toplam) * 16);
+  yapraklar().forEach((y, n) => y.classList.toggle("dolu", n < dolu));
+}
+function yerelYedek(run) {
+  const f = run.form, ad = f.adlar[0];
+  const cumleler = f.kim === "yakin"
+    ? [ad ? "Allah'ım! Kulun " + ad + " için sana el açıyorum." : "Allah'ım! Sevdiğim bir kulun için sana el açıyorum.", "Onun gönlüne ferahlık, işlerine kolaylık ver.", "Onu hayırla karşılaştır, her türlü kötülükten koru.", "Dilediği şey hakkında hayırlıysa onu ona nasip et."]
+    : [ad && f.kim === "kendim" ? "Allah'ım! Ben kulun " + ad + ", sana el açıyorum." : "Allah'ım! Sana el açıyoruz.", "Gönlümüze ferahlık, işlerimize kolaylık ver.", "Bizi hayırla karşılaştır, her türlü kötülükten koru.", "Dilediğimiz şey hakkımızda hayırlıysa onu bize nasip et."];
+  return { durum: "normal", kaynak: "yerel", klipler: [{ cumleler }], not: "" };
+}
+
+/* ---------- akış ---------- */
+function sahneAc(run) {
+  const s = $("semse");
+  s.classList.remove("ciziliyor", "acildi", "bekliyor");
+  yapraklar().forEach((y) => y.classList.remove("dolu"));
+  void s.getBoundingClientRect(); s.classList.add("ciziliyor");
+  $("kime").textContent = baslikYaz(run.form);
+  $("metin-alani").replaceChildren(); $("metin-alani").classList.remove("soluk");
+  $("kumanda").hidden = false; $("amin-kap").hidden = true;
+  araGizle(); atlaGizle(); bilgi(""); duraklatYaz();
+  ekran("sahne"); $("kime").focus({ preventScroll: true });
+}
+function okumayiKes(run) {
+  run.akis++;
+  if (run.calan) run.calan.durdur();
+  try { sesEl.pause(); } catch (e) {}
+}
+function akisBitir() {
+  const run = S.run; S.run = null;
+  if (run) { run.iptal = true; okumayiKes(run); try { run.kes && run.kes.abort(); } catch (e) {} }
+  ortamDurdur(0.8);
+}
+function yeniRun(form, sesli) {
+  return { form, sesli, iptal: false, akis: 0, klipler: [], tamam: false, durakli: false, sayac: 0, gosterilen: null, calan: null, dua: null, sesNotu: false, hizKat: form.hiz === "dogal" ? 1 : 0.9 };
+}
+function sabitKlip(run, ad) {
+  const f = run.form;
+  return { tur: "sabit", cumleler: ad === "acilis" ? ACILIS : KAPANIS, sesP: run.sesli ? sabitSes(ad, f.ses, f.hiz) : null };
+}
+function kisiselSes(run, klip) {
+  const f = run.form;
+  return sesGetir("/api/ses", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ cumleler: klip.cumleler, imza: klip.imza, ses: f.ses, hiz: f.hiz }) });
+}
+// eskiSes: aynı duanın daha önce indirilmiş sesi (Baştan dinle); varsa yeniden üretilmez.
+function kisiselKlip(run, k, eskiSes) {
+  const klip = { tur: "kisisel", cumleler: k.cumleler, imza: k.imza || "", sesP: null };
+  if (run.sesli && klip.imza) klip.sesP = eskiSes ? eskiSes.then((s) => (s.blob ? s : kisiselSes(run, klip))) : kisiselSes(run, klip);
+  return klip;
+}
+function duraklatAyarla(run, dur) {
+  run.durakli = dur; duraklatYaz();
+  try { if (run.calan) dur ? sesEl.pause() : sesEl.play().catch(() => {}); } catch (e) {}
+  try { if (AC) dur ? AC.suspend() : AC.resume(); } catch (e) {}
+}
+async function duaAl(run, krizGecildi) {
+  const f = run.form;
+  run.kes = new AbortController();
+  const istekP = (async () => {
+    try {
+      const y = await fetch("/api/dua", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tur: f.tur, kim: f.kim, adlar: f.adlar, metin: f.metin, uzunluk: f.uzunluk }), signal: run.kes.signal });
+      if (y.status === 429) return { sinir: true };
+      if (!y.ok) return null;
+      const d = await y.json();
+      return d && Array.isArray(d.klipler) && d.klipler.length && d.klipler.every((k) => Array.isArray(k.cumleler) && k.cumleler.length) ? d : null;
+    } catch (e) { return null; }
+  })();
+  const atlaP = new Promise((r) => { run.atla = () => { try { run.kes.abort(); } catch (e) {} r(null); }; });
+  let d = await Promise.race([istekP, atlaP]);
+  if (run.iptal || S.run !== run) return null;
+  if (d && d.sinir) { akisBitir(); ekran("niyet"); hata("Kısa sürede çok dua istendi. Birkaç dakika sonra yeniden dene."); return null; }
+  if (!d) { d = yerelYedek(run); bilgi("Dua şu an yazılamadı. Hazır bir dua gösteriliyor."); }
+  else if (d.neden === "anahtar_yok" || d.neden === "anahtar_gecersiz") { run.sesNotu = true; bilgi("Kurulum eksik: sunucuda geçerli bir Google anahtarı yok. Hazır bir dua yazıyla gösteriliyor."); }
+  if (d.durum === "kriz" && !krizGecildi) {
+    duraklatAyarla(run, true);
+    const devam = await new Promise((r) => destekAc(() => r(true), () => r(false)));
+    if (!devam || run.iptal || S.run !== run) return null;
+    ekran("sahne"); duraklatAyarla(run, false);
+  }
+  run.dua = d;
+  for (const k of d.klipler) run.klipler.push(kisiselKlip(run, k));
+  run.klipler.push(sabitKlip(run, "kapanis"));
+  run.tamam = true;
+  atlaGizle();
+  if (d.durum === "aleyhte") bilgi("Burada kimsenin aleyhine dua edilmez. Senin için ferahlık ve hayır dilendi.");
+  return d;
+}
+function yeniAkis(form, sesli, krizGecildi) {
+  akisBitir();
+  const run = S.run = yeniRun(form, sesli);
+  sahneAc(run);
+  ortamBaslat(form.ortam);
+  run.klipler.push(sabitKlip(run, "acilis"));
+  run.duaP = duaAl(run, krizGecildi);
+  oynat(run);
+}
+
+function sureBekle(run, ms, gecerli) {
+  return new Promise((coz) => {
+    let kalan = ms, son = performance.now();
+    (function tik() {
+      if (!gecerli()) return coz();
+      const simdi = performance.now();
+      if (!run.durakli) kalan -= simdi - son;
+      son = simdi;
+      if (kalan <= 0) coz(); else setTimeout(tik, 100);
+    })();
+  });
+}
+const okumaSuresi = (c) => Math.max(2400, Math.min(12000, 1400 + c.length * 68));
+function sesSorunu(run, kod) {
+  if (kod === "anahtar_yok" || kod === "anahtar_gecersiz" || kod === "kota" || kod === "cok_fazla" || kod === "429") run.sesli = false;
+  if (run.sesNotu) return;
+  run.sesNotu = true;
+  bilgi(kod === "anahtar_yok" || kod === "anahtar_gecersiz" ? "Ses kapalı: sunucuda geçerli bir Google anahtarı yok. Dua yazıyla akıyor."
+    : kod === "kota" || kod === "cok_fazla" || kod === "429" ? "Ses kotası doldu. Dua yazıyla akıyor."
+    : kod === "oynatma" ? "Tarayıcı sesi başlatamadı. Dua yazıyla akıyor."
+    : "Ses şu an alınamadı. Dua yazıyla akıyor.");
+}
+function sesliOynat(run, klip, ses, gecerli) {
+  return new Promise((coz) => {
+    const adres = URL.createObjectURL(ses.blob);
+    const agirlik = klip.cumleler.map((c) => c.length + 14), toplam = agirlik.reduce((a, b) => a + b, 0);
+    const esik = []; let t = 0;
+    for (const a of agirlik) { esik.push(t / toplam); t += a; }
+    let bitmis = false, sira = 0, raf = 0, sonKonum = -1, sonIlerleme = performance.now(), sonTik = sonIlerleme;
+    const son = (tamam) => {
+      if (bitmis) return;
+      bitmis = true; cancelAnimationFrame(raf); sesEl.onended = sesEl.onerror = sesEl.onpause = null; run.calan = null;
+      try { sesEl.pause(); } catch (e) {}
+      URL.revokeObjectURL(adres); coz(tamam);
+    };
+    const izle = (simdi) => {
+      if (bitmis) return;
+      if (!gecerli()) return son(false);
+      const sure = sesEl.duration > 0 && isFinite(sesEl.duration) ? sesEl.duration : ses.sure;
+      if (sure > 0) {
+        const oran = sesEl.currentTime / sure;
+        let n = 0;
+        for (let i = 0; i < esik.length; i++) if (oran >= esik[i] - 0.004) n = i;
+        if (n !== sira) { sira = n; bolumGoster(run, klip, klip.cumleler[n]); }
+      }
+      // Ses yedi saniye boyunca hiç ilerlemezse bu parça yazıyla tamamlanır.
+      if (run.durakli || simdi - sonTik > 1000 || sesEl.currentTime !== sonKonum) { sonKonum = sesEl.currentTime; sonIlerleme = simdi; }
+      else if (simdi - sonIlerleme > 7000) { sesSorunu(run, "oynatma"); return son(false); }
+      sonTik = simdi;
+      raf = requestAnimationFrame(izle);
+    };
+    sesEl.onended = () => son(true);
+    sesEl.onerror = () => { sesSorunu(run, "oynatma"); son(false); };
+    // Telefon araması ya da kulaklık düğmesi sesi durdurursa ekran da "duraklatıldı" durumuna geçer.
+    // Parça sonunda tarayıcının kendi attığı "pause" ile karışmasın diye kısa bir süre sonra bakılır.
+    sesEl.onpause = () => setTimeout(() => {
+      if (bitmis || run.durakli || !gecerli() || !sesEl.paused || sesEl.ended) return;
+      const sure = sesEl.duration > 0 && isFinite(sesEl.duration) ? sesEl.duration : ses.sure;
+      if (sure > 0 && sure - sesEl.currentTime < 0.5) return;
+      duraklatAyarla(run, true);
+    }, 300);
+    run.calan = { durdur: () => son(false) };
+    sesEl.src = adres;
+    bolumGoster(run, klip, klip.cumleler[0]);
+    if (!run.durakli) { const p = sesEl.play(); if (p && p.catch) p.catch(() => { if (!bitmis && !run.durakli) { sesSorunu(run, "oynatma"); son(false); } }); }
+    raf = requestAnimationFrame(izle);
+  });
+}
+async function klipOynat(run, klip, gecerli) {
+  if (run.sesli && klip.sesP) {
+    let bekliyor = true;
+    const z = setTimeout(() => { if (bekliyor && gecerli()) araGoster("Ses hazırlanıyor."); }, 900);
+    const ses = await Promise.race([klip.sesP, bekle(25000).then(() => ({ hata: "gec" }))]);
+    bekliyor = false; clearTimeout(z); araGizle();
+    if (!gecerli()) return;
+    if (ses.hata) sesSorunu(run, ses.hata);
+    else if (await sesliOynat(run, klip, ses, gecerli)) return;
+    if (!gecerli()) return;
+  }
+  for (const c of klip.cumleler) {
+    if (!gecerli()) return;
+    bolumGoster(run, klip, c);
+    await sureBekle(run, okumaSuresi(c) / run.hizKat + 350, gecerli);
+  }
+}
+async function oynat(run) {
+  const akis = ++run.akis;
+  const gecerli = () => !run.iptal && S.run === run && run.akis === akis;
+  let k = 0;
+  while (gecerli()) {
+    if (k >= run.klipler.length) {
+      if (run.tamam) break;
+      araGoster("Duan yazılıyor.");
+      const z = setTimeout(() => { if (gecerli() && !run.tamam) atlaGoster("Hazır duayla devam et", () => run.atla && run.atla()); }, 12000);
+      await run.duaP;
+      clearTimeout(z);
+      if (!gecerli()) return;
+      araGizle();
+      if (!run.tamam) return;
+      continue;
+    }
+    if (k > 0) await sureBekle(run, 600, gecerli);
+    if (!gecerli()) return;
+    await klipOynat(run, run.klipler[k], gecerli);
+    k++;
+  }
+  if (gecerli()) bitti(run);
+}
+function bitti(run) {
+  if (run.bittiMi) return;
+  run.bittiMi = true;
+  $("kumanda").hidden = true; araGizle(); $("amin-kap").hidden = false;
+  $("amin").focus({ preventScroll: true });
+}
+$("duraklat").onclick = () => { const run = S.run; if (run) duraklatAyarla(run, !run.durakli); };
+$("bitir").onclick = async () => {
+  const run = S.run; if (!run) return;
+  okumayiKes(run);
+  if (!run.dua) { araGoster("Duan yazılıyor."); await run.duaP; }
+  if (S.run !== run) return;
+  if (run.dua) sayfaAc(run); else { akisBitir(); ekran("niyet"); }
+};
+$("amin").onclick = () => {
+  const run = S.run; if (!run) return;
+  const s = $("semse"), r = s.getBoundingClientRect();
+  yapraklar().forEach((y) => y.classList.add("dolu"));
+  s.classList.add("acildi");
+  Zemin.sac(r.left + r.width / 2, r.top + r.height / 2);
+  $("amin").disabled = true;
+  setTimeout(() => { $("amin").disabled = false; if (S.run === run) sayfaAc(run); }, azHareket ? 200 : 1700);
+};
+
+/* ---------- dua sayfası ---------- */
+function destekKarti() {
+  const k = document.createElement("div"); k.className = "k-destek";
+  const b = document.createElement("strong"); b.textContent = "Bunu tek başına taşıma.";
+  const s = document.createElement("span"); s.textContent = "Güvendiğin birine haber ver ya da bu hatlardan birini ara.";
+  const a1 = document.createElement("a"); a1.href = "tel:112"; a1.textContent = "112 Acil Çağrı Merkezi";
+  const a2 = document.createElement("a"); a2.href = "tel:183"; a2.textContent = "ALO 183 Sosyal Destek Hattı";
+  k.append(b, s, a1, a2);
+  return k;
+}
+const sayfaBasligi = (f) => (f.tur === "sofra" ? "Sofra duası" : baslikYaz(f) + " dua");
+const duaCumleleri = (run) => run.dua.klipler.reduce((a, k) => a.concat(k.cumleler), []);
+function sayfaAc(run) {
+  S.sonRun = run;
+  const d = run.dua, kagit = $("kagit");
+  const ekle = (etiket, sinif, metin) => { const e = document.createElement(etiket); e.className = sinif; e.textContent = dizgi(metin); kagit.append(e); return e; };
+  kagit.replaceChildren();
+  ekle("h2", "k-baslik", sayfaBasligi(run.form));
+  if (d.durum === "kriz") kagit.append(destekKarti());
+  ekle("p", "k-acilis", ACILIS.join(" "));
+  ekle("p", "k-dua", duaCumleleri(run).join(" "));
+  ekle("p", "k-dua", KAPANIS[0]);
+  ekle("p", "k-amin", "Âmin.");
+  if (d.not) {
+    const g = document.createElement("p"); g.className = "k-gonul";
+    const b = document.createElement("strong"); b.textContent = "Gönül notu";
+    const s = document.createElement("span"); s.textContent = dizgi(d.not);
+    g.append(b, s); kagit.append(g);
+  }
+  const notlar = [];
+  if (d.durum === "aleyhte") notlar.push("Burada kimsenin aleyhine dua edilmez; senin için ferahlık ve hayır dilendi.");
+  if (d.durum === "fetva") notlar.push("Bu site fetva vermez. Dinî hüküm soruları için Diyanet'in Alo 190 Fetva Hattı'nı arayabilirsin.");
+  notlar.push(d.kaynak === "model" ? "Açılış ve kapanış dışındaki bölüm senin yazdıklarına göre yapay zekâ ile yazıldı; ayet ya da hadis değildir." : "Bu dua hazır kalıptan geldi; ayet ya da hadis değildir.");
+  ekle("p", "k-not", notlar.join(" "));
+  $("kopya-notu").textContent = ""; $("kopyala").textContent = "Kopyala";
+  ekran("sayfa"); kagit.focus({ preventScroll: true });
+  setTimeout(() => { if (S.sonRun === run && $("sahne").hidden) ortamDurdur(3); }, 4000);
+}
+function duaMetni(run) {
+  return [sayfaBasligi(run.form), "", ACILIS.join(" "), "", duaCumleleri(run).join(" "), "", KAPANIS[0] + " Âmin."].join("\n");
+}
+function panoyaYaz(metin) {
+  // Pano API'si olmayan ya da izin vermeyen tarayıcılar (uygulama içi tarayıcılar gibi) için eski yöntem.
+  const eski = () => new Promise((coz, ret) => {
+    const a = document.createElement("textarea");
+    a.value = metin; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";
+    document.body.append(a); a.focus({ preventScroll: true }); a.select(); a.setSelectionRange(0, metin.length);
+    let tamam = false;
+    try { tamam = document.execCommand("copy"); } catch (e) {}
+    a.remove(); tamam ? coz() : ret();
+  });
+  try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(metin).catch(eski); } catch (e) {}
+  return eski();
+}
+function kopyala(run) {
+  panoyaYaz(duaMetni(run)).then(
+    () => { $("kopyala").textContent = "Kopyalandı"; $("kopya-notu").textContent = "Dua panoya kopyalandı. İstediğin yere yapıştırabilirsin."; },
+    () => { $("kopya-notu").textContent = "Kopyalanamadı. Sayfadaki metni seçip kopyalayabilirsin."; });
+}
+$("kopyala").onclick = () => { if (S.sonRun) kopyala(S.sonRun); };
+$("paylas").onclick = async () => {
+  const run = S.sonRun; if (!run) return;
+  if (navigator.share) {
+    try { await navigator.share({ title: sayfaBasligi(run.form), text: duaMetni(run) + "\n\n" + location.origin }); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  kopyala(run);
+};
+$("yeni").onclick = () => { akisBitir(); ekran("niyet"); $("metin").focus({ preventScroll: true }); };
+$("bastan").onclick = () => {
+  const eski = S.sonRun; if (!eski || !eski.dua) return;
+  sesAc(); sesKilidiAc();
+  akisBitir();
+  const run = S.run = yeniRun(eski.form, true);
+  run.dua = eski.dua; run.tamam = true; run.duaP = Promise.resolve(eski.dua);
+  const eskiSesler = eski.klipler.filter((k) => k.tur === "kisisel").map((k) => k.sesP);
+  run.klipler = [sabitKlip(run, "acilis")].concat(eski.dua.klipler.map((k, n) => kisiselKlip(run, k, eskiSesler[n])), [sabitKlip(run, "kapanis")]);
+  sahneAc(run); ortamBaslat(run.form.ortam); oynat(run);
+};
+
+formDuzenle();
+})();
+</script>
+</body>
+</html>
