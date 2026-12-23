@@ -8,7 +8,18 @@ export const yaziModelleri = () => {
   const m = [process.env.GEMINI_YAZI_MODELI || "gemini-3.8-flash", process.env.GEMINI_YEDEK_YAZI_MODELI || "gemini-3.5-flash-lite"];
   return m.filter((x, i) => x && m.indexOf(x) === i);
 };
-export const sesModeli = () => process.env.GEMINI_SES_MODELI || "gemini-3.8-flash-tts";
+export const sesModelleri = () => {
+  const m = [process.env.GEMINI_SES_MODELI || "gemini-3.8-flash-tts", process.env.GEMINI_YEDEK_SES_MODELI || "gemini-3.8-flash-lite-tts"];
+  return m.filter((x, i) => x && m.indexOf(x) === i);
+};
+
+// Kotası dolan model iki dakika dinlendirilir; o sürede istekler doğrudan yedek modele gider.
+const dinlenen = new Map();
+const sirala = (modeller) => {
+  const simdi = Date.now();
+  return modeller.filter((m) => !(dinlenen.get(m) > simdi)).concat(modeller.filter((m) => dinlenen.get(m) > simdi));
+};
+const dinlendir = (model) => dinlenen.set(model, Date.now() + 120e3);
 
 export class UstHata extends Error {
   constructor(kod, durum, ayrinti) { super(kod); this.kod = kod; this.durum = durum; this.ayrinti = ayrinti || ""; }
@@ -73,7 +84,7 @@ export async function yaziUret({ sistem, istem, sema }) {
     () => ortak,
   ];
   let son = null;
-  for (const model of yaziModelleri()) {
+  for (const model of sirala(yaziModelleri())) {
     try {
       const veri = await bicimleDene(model, bicimler, 25000);
       const parcalar = veri?.candidates?.[0]?.content?.parts || [];
@@ -83,6 +94,7 @@ export async function yaziUret({ sistem, istem, sema }) {
       son = new UstHata("bos_yanit", 200, String(veri?.candidates?.[0]?.finishReason || veri?.promptFeedback?.blockReason || ""));
     } catch (e) {
       son = e instanceof UstHata ? e : new UstHata("ust_hata", 0);
+      if (son.kod === "kota") dinlendir(model);
       if (son.kod === "anahtar_yok" || son.kod === "anahtar_gecersiz") break;
     }
   }
@@ -99,8 +111,8 @@ export function wavSar(pcm, hiz = 24000) {
   return Buffer.concat([b, pcm]);
 }
 
-// Metni seslendirir ve WAV (16 bit, tek kanal) döndürür.
-export async function sesUret({ metin, ses, uslup }) {
+// Metni seslendirir; WAV (16 bit, tek kanal) ile yanıt veren modelin adını döndürür.
+export async function sesUretAyrintili({ metin, ses, uslup }) {
   const ayar = (sesAyari) => ({ responseModalities: ["AUDIO"], ...(sesAyari ? { speechConfig: { voiceConfig: sesAyari } } : {}) });
   const govde = (parca, sesAyari) => () => ({ contents: [{ role: "user", parts: [parca] }], generationConfig: ayar(sesAyari) });
   const bicimler = [
@@ -110,15 +122,33 @@ export async function sesUret({ metin, ses, uslup }) {
     govde({ text: metin }, { prebuiltVoiceConfig: { voiceName: ses } }),
     govde({ text: metin }, null),
   ];
-  const veri = await bicimleDene(sesModeli(), bicimler, 50000);
-  for (const p of veri?.candidates?.[0]?.content?.parts || []) {
-    const ic = p.inlineData || p.inline_data;
-    if (!ic?.data) continue;
-    const ham = Buffer.from(ic.data, "base64");
-    if (ham.length < 200) continue;
-    if (ham.subarray(0, 4).toString("latin1") === "RIFF") return ham;
-    const hiz = Number(/rate=(\d+)/.exec(ic.mimeType || ic.mime_type || "")?.[1]) || 24000;
-    return wavSar(ham, hiz);
+  let son = null;
+  for (const model of sirala(sesModelleri())) {
+    try {
+      const veri = await bicimleDene(model, bicimler, 50000);
+      for (const p of veri?.candidates?.[0]?.content?.parts || []) {
+        const ic = p.inlineData || p.inline_data;
+        if (!ic?.data) continue;
+        const ham = Buffer.from(ic.data, "base64");
+        if (ham.length < 200) continue;
+        if (ham.subarray(0, 4).toString("latin1") === "RIFF") return { wav: ham, model };
+        const hiz = Number(/rate=(\d+)/.exec(ic.mimeType || ic.mime_type || "")?.[1]) || 24000;
+        return { wav: wavSar(ham, hiz), model };
+      }
+      son = new UstHata("bos_yanit", 200, String(veri?.candidates?.[0]?.finishReason || veri?.promptFeedback?.blockReason || ""));
+    } catch (e) {
+      son = e instanceof UstHata ? e : new UstHata("ust_hata", 0);
+      if (son.kod === "kota") dinlendir(model);
+      if (son.kod === "anahtar_yok" || son.kod === "anahtar_gecersiz") break;
+    }
   }
-  throw new UstHata("bos_yanit", 200, String(veri?.candidates?.[0]?.finishReason || ""));
+  throw son || new UstHata("ust_hata", 0);
 }
+export const sesUret = async (istek) => (await sesUretAyrintili(istek)).wav;
+
+// Denetim ve denemeler için: hangi model hangi istek biçimiyle çalıştı, hangisi dinleniyor.
+export const bicimDurumu = () => ({
+  bicim: Object.fromEntries([...calisan].map(([m, k]) => [m, k.i + 1])),
+  dinlenen: [...dinlenen].filter(([, t]) => t > Date.now()).map(([m]) => m),
+});
+export function _sifirla() { calisan.clear(); dinlenen.clear(); }

@@ -1,5 +1,5 @@
 // Deneme için sahte Google yanıtları: fetch'i sarar, Gemini adreslerine giden istekleri yerelde yanıtlar.
-// Ortam değişkenleri: SAHTE_KOTA=1 (ilk yazı modeli 429), SAHTE_SES_HATA=1 (ses 500),
+// Ortam değişkenleri: SAHTE_KOTA=1 (ilk yazı modeli 429), SAHTE_SES_HATA=1 (ses 500), SAHTE_SES_KOTA=1 (ilk ses modeli 429),
 // SAHTE_ESKI_BICIM=1 (yalnızca eski ses biçimini kabul eder), SAHTE_BOZUK=1 (yazı modeli kural dışı metin döndürür).
 import { wavSar } from "../api/_lib/gemini.js";
 
@@ -18,6 +18,7 @@ globalThis.fetch = async (adres, secenek = {}) => {
 
   if (model.includes("tts")) {
     if (process.env.SAHTE_SES_HATA) return yanit({ error: { message: "internal" } }, 500);
+    if (process.env.SAHTE_SES_KOTA && model === "gemini-3.8-flash-tts") return yanit({ error: { message: "Quota exceeded" } }, 429);
     const parca = govde.contents?.[0]?.parts?.[0] || {};
     const sesAyari = govde.generationConfig?.speechConfig?.voiceConfig;
     if (process.env.SAHTE_ESKI_BICIM && (parca.speechMetadata || parca.speech_metadata || !sesAyari?.prebuiltVoiceConfig))

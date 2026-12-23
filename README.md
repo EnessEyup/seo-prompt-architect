@@ -14,7 +14,7 @@ Dua türleri: dert ve sıkıntı, sofra duası, şükür, şifa, sınav ve iş, 
 | `api/dua.js` | Duayı Google Gemini ile yazar, denetler, ses için imzalar. Ulaşamazsa hazır kalıba düşer. |
 | `api/ses.js` | İmzalı dua cümlelerini Gemini TTS ile seslendirir (WAV). |
 | `api/sabit.js` | Her duada aynı olan açılış ve kapanışın sesi; CDN önbelleğine alınır. |
-| `api/durum.js` | Kurulum denetimi: anahtar tanımlı mı, hangi modeller kullanılıyor. |
+| `api/durum.js` | Kurulum denetimi: anahtar tanımlı mı, hangi modeller kullanılıyor. Önizlemede `/api/durum?dene=1` Google'a küçük bir yazı ve ses isteği atıp sonucu gösterir. |
 | `api/_lib/icerik.js` | Dua türleri, yapay zekâ talimatı, çıktı denetimi, hazır kalıplar. |
 | `api/_lib/gemini.js` | Google API çağrıları. |
 | `api/_lib/guvenlik.js` | İstek sınırı, metin imzası, ses seçenekleri. |
@@ -28,6 +28,7 @@ Paket bağımlılığı ve derleme adımı yoktur; Vercel `public/` klasörünü
    (Production ve Preview için).
 3. Projeyi yeniden yayınla (Deployments → son yayın → Redeploy).
 4. `https://<alan-adın>/api/durum` adresini aç; `"anahtar": true` görünüyorsa kurulum tamamdır.
+   Önizleme adresinde `/api/durum?dene=1` gerçek bir yazı ve ses isteği de dener; bir sorun varsa nedenini gösterir.
 
 Anahtar yokken site çalışır ama dualar hazır kalıptan gelir ve ses kapalıdır.
 
@@ -39,6 +40,7 @@ Anahtar yokken site çalışır ama dualar hazır kalıptan gelir ve ses kapalı
 | `GEMINI_YAZI_MODELI` | hayır | `gemini-3.8-flash` | Duayı yazan model. |
 | `GEMINI_YEDEK_YAZI_MODELI` | hayır | `gemini-3.5-flash-lite` | İlk model kotaya takılırsa denenen model. |
 | `GEMINI_SES_MODELI` | hayır | `gemini-3.8-flash-tts` | Seslendiren model. |
+| `GEMINI_YEDEK_SES_MODELI` | hayır | `gemini-3.8-flash-lite-tts` | İlk ses modeli kotaya takılırsa denenen model. |
 | `SES_SICAK`, `SES_AKICI`, `SES_OLGUN` | hayır | `Sulafat`, `Algieba`, `Gacrux` | Arayüzdeki üç sesin Google'daki adları. |
 | `SES_PARCA_SAYISI` | hayır | `2` | Kişisel dua kaç ses parçasına bölünsün (1-3). |
 | `IMZA_ANAHTARI` | hayır | anahtardan türetilir | Metin imzası için ayrı bir gizli değer. |

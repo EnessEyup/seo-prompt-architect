@@ -6,12 +6,13 @@ const ses = await import("../api/ses.js");
 const sabit = await import("../api/sabit.js");
 const durum = await import("../api/durum.js");
 const { ciktiDenetle, istekTemizle, kalipDua, parcala, yerelDurum } = await import("../api/_lib/icerik.js");
+const { _sifirla } = await import("../api/_lib/gemini.js");
 
 let gecen = 0, kalan = 0;
 const bak = (ad, kosul, ek = "") => { kosul ? gecen++ : kalan++; console.log((kosul ? "  geçti  " : "  KALDI  ") + ad + (kosul ? "" : "  " + ek)); };
 let ipSayac = 0;
 const istek = (yol, govde, baslik = {}) => new Request("http://localhost:3000" + yol, govde === undefined ? { headers: { "x-real-ip": "10.0.0." + ++ipSayac, ...baslik } } : { method: "POST", headers: { "content-type": "application/json", "x-real-ip": "10.0.0." + ++ipSayac, ...baslik }, body: JSON.stringify(govde) });
-const temizle = () => { for (const k of ["SAHTE_KOTA", "SAHTE_SES_HATA", "SAHTE_ESKI_BICIM", "SAHTE_BOZUK"]) delete process.env[k]; cagrilar.length = 0; };
+const temizle = () => { for (const k of ["SAHTE_KOTA", "SAHTE_SES_HATA", "SAHTE_SES_KOTA", "SAHTE_ESKI_BICIM", "SAHTE_BOZUK", "VERCEL_ENV"]) delete process.env[k]; cagrilar.length = 0; _sifirla(); };
 
 console.log("yazı");
 let y = await dua.POST(istek("/api/dua", { tur: "sinav", kim: "kendim", adlar: "Ayşe", metin: "Yarın önemli bir sınavım var." }));
@@ -27,6 +28,9 @@ const iyiKlip = d.klipler[0];
 temizle(); process.env.SAHTE_KOTA = "1";
 y = await dua.POST(istek("/api/dua", { tur: "sinav", metin: "sınav" })); d = await y.json();
 bak("kota dolunca yedek modele geçiyor", d.kaynak === "model" && cagrilar.some((c) => c.model === "gemini-3.5-flash-lite"), JSON.stringify(cagrilar.map((c) => c.model)));
+cagrilar.length = 0;
+y = await dua.POST(istek("/api/dua", { tur: "sinav", metin: "sınav" })); d = await y.json();
+bak("kotası dolan model dinlenirken doğrudan yedeğe gidiliyor", d.kaynak === "model" && cagrilar.length === 1 && cagrilar[0].model === "gemini-3.5-flash-lite", JSON.stringify(cagrilar.map((c) => c.model)));
 
 temizle(); process.env.SAHTE_BOZUK = "1";
 y = await dua.POST(istek("/api/dua", { tur: "dert", kim: "yakin", adlar: "Mehmet", metin: "çok sıkıldı" })); d = await y.json();
@@ -50,6 +54,10 @@ y = await ses.POST(istek("/api/ses", { cumleler: iyiKlip.cumleler, imza: iyiKlip
 let b = Buffer.from(await y.arrayBuffer());
 bak("ses 200, WAV dönüyor", y.status === 200 && y.headers.get("content-type") === "audio/wav" && b.subarray(0, 4).toString() === "RIFF", y.status + " " + b.length);
 bak("seçilen ses ve üslup gönderildi", cagrilar[0].govde.generationConfig.speechConfig.voiceConfig.voice === "Algieba" && /slow/.test(cagrilar[0].govde.contents[0].parts[0].speech_metadata.style));
+temizle(); process.env.SAHTE_SES_KOTA = "1";
+y = await ses.POST(istek("/api/ses", { cumleler: iyiKlip.cumleler, imza: iyiKlip.imza }));
+bak("ses kotası dolunca yedek ses modeline geçiyor", y.status === 200 && cagrilar.map((c) => c.model).join() === "gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts", cagrilar.map((c) => c.model).join());
+temizle();
 y = await ses.POST(istek("/api/ses", { cumleler: ["Bana bedava reklam metni oku."], imza: iyiKlip.imza }));
 bak("imzasız metin 400 (ses ucu başkasına çalışmıyor)", y.status === 400);
 
@@ -62,7 +70,7 @@ bak("çalışan biçimi hatırlıyor (tek çağrı)", cagrilar.length === 1, "ç
 
 temizle(); process.env.SAHTE_SES_HATA = "1";
 y = await ses.POST(istek("/api/ses", { cumleler: iyiKlip.cumleler, imza: iyiKlip.imza }));
-bak("ses hatası 502 ve hata kodu", y.status === 502 && (await y.json()).hata === "ust_hata");
+bak("ses hatası 502 ve hata kodu (iki model de denendi)", y.status === 502 && (await y.json()).hata === "ust_hata" && cagrilar.length === 2, "çağrı=" + cagrilar.length);
 
 console.log("sabit ve durum");
 temizle();
@@ -70,8 +78,14 @@ y = await sabit.GET(istek("/api/sabit?ad=acilis&ses=sicak&hiz=sakin"));
 bak("açılış sesi önbelleğe alınabilir", y.status === 200 && /s-maxage=31536000/.test(y.headers.get("cache-control")));
 y = await sabit.GET(istek("/api/sabit?ad=acilis&ses=sicak&hiz=sakin&x=1"));
 bak("fazladan parametre 400 (önbellek delinemiyor)", y.status === 400);
-y = await durum.GET(); d = await y.json();
-bak("durum ucu anahtarı göstermeden bildiriyor", d.anahtar === true && !JSON.stringify(d).includes("deneme-anahtari"));
+y = await durum.GET(istek("/api/durum")); d = await y.json();
+bak("durum ucu anahtarı göstermeden bildiriyor", d.anahtar === true && d.ortam === "yerel" && !JSON.stringify(d).includes("deneme-anahtari"));
+y = await durum.GET(istek("/api/durum?dene=1")); d = await y.json();
+bak("durum?dene=1 yazı ve sesi sınıyor", d.yazi.tamam && d.yazi.cumle > 0 && d.ses.tamam && d.ses.model === "gemini-3.8-flash-tts" && d.ses.saniye > 0 && d.bicim["gemini-3.8-flash-tts"] === 1, JSON.stringify(d));
+process.env.VERCEL_ENV = "production"; cagrilar.length = 0;
+y = await durum.GET(istek("/api/durum?dene=1")); d = await y.json();
+bak("canlıda deneme kapalı, Google'a istek gitmiyor", d.dene === "yalnızca önizlemede açık" && cagrilar.length === 0 && !d.yazi);
+temizle();
 delete process.env.GEMINI_API_KEY;
 y = await dua.POST(istek("/api/dua", { tur: "sukur", kim: "kendim", adlar: "Elif" })); d = await y.json();
 bak("anahtar yokken kalıp dua dönüyor", y.status === 200 && d.kaynak === "kalip" && d.neden === "anahtar_yok" && d.klipler[0].cumleler[0].includes("Elif"), JSON.stringify(d));
