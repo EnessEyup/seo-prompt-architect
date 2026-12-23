@@ -10,6 +10,7 @@ Dua türleri: dert ve sıkıntı, sofra duası, şükür, şifa, sınav ve iş, 
 | Dosya | Görevi |
 | --- | --- |
 | `public/index.html` | Tek sayfalık arayüz (bağımlılık yok). |
+| `public/fonts/` | Alegreya ve Alegreya Sans yazı tipleri (SIL OFL 1.1). Sayfa tarayıcıdan başka hiçbir siteye istek atmaz. |
 | `api/dua.js` | Duayı Google Gemini ile yazar, denetler, ses için imzalar. Ulaşamazsa hazır kalıba düşer. |
 | `api/ses.js` | İmzalı dua cümlelerini Gemini TTS ile seslendirir (WAV). |
 | `api/sabit.js` | Her duada aynı olan açılış ve kapanışın sesi; CDN önbelleğine alınır. |
